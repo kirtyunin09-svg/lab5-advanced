@@ -1,0 +1,285 @@
+/* --- Блочная модель: единый расчёт размеров --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    color: #2c3e50;
+    background-color: #ecf0f1;
+}
+
+/* --- Каркас: flex-контейнер страницы --- */
+.agro {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Боковая панель: фиксированная ширина --- */
+.agro__sidebar {
+    flex: 0 0 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 16px;
+    background-color: #2c3e50;
+}
+
+.agro__logo {
+    margin: 0;
+    font-size: 18px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav__link {
+    display: block;
+    padding: 10px 12px;
+    border-left: 3px solid transparent;
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+.nav__link--active {
+    border-left-color: #27ae60;
+    background-color: rgb(52, 73, 94);
+}
+
+/* --- Рабочая область --- */
+.agro__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* --- Строка заголовка --- */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+}
+
+.topbar__title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.topbar__status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar__time {
+    font-family: Consolas, monospace;
+    color: #7f8c8d;
+}
+
+/* --- Карточки датчиков --- */
+.sensor-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 16px;
+}
+
+.sensor-card {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #d5dbdb;
+    border-top: 4px solid #27ae60;
+    background-color: #ffffff;
+}
+
+.sensor-card--warning {
+    border-top-color: #e67e22;
+}
+
+.sensor-card--order {
+    order: 10;
+}
+
+.sensor-card__name {
+    margin: 0;
+    font-size: 14px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sensor-card__value {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* --- Статусы --- */
+.status {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+.status--ok {
+    color: #ffffff;
+    background-color: #27ae60;
+}
+
+.status--warning {
+    color: #2c3e50;
+    background-color: #e67e22;
+}
+
+/* --- Журнал событий --- */
+.event-log {
+    flex: 1;
+    padding: 16px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+}
+
+.event-log__title {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.event-log__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.event-log__item {
+    padding: 8px 12px;
+    border-left: 3px solid #bdc3c7;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.event-log__item--warning {
+    border-left-color: #e74c3c;
+    background-color: rgba(231, 76, 60, 0.08);
+}
+
+.event-log__item--long {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+/* --- Адаптивность: планшеты (≤ 900px) --- */
+/*
+   На узких экранах карточки перестают растягиваться
+   на всю строку: flex-basis увеличивается, чтобы
+   на строке помещалось по 2 карточки.
+*/
+@media (max-width: 900px) {
+    .sensor-card {
+        flex: 1 1 45%;
+    }
+}
+
+/* --- Адаптивность: телефоны (≤ 600px) --- */
+/*
+   Каркас перестраивается:
+   - .agro становится колонкой (боковая панель сверху)
+   - .agro__sidebar теряет фиксированную ширину и растягивается
+   - .nav становится горизонтальным
+   - .sensor-card занимает всю ширину строки
+   - .topbar выравнивает элементы по вертикали
+*/
+@media (max-width: 600px) {
+    .agro {
+        flex-direction: column;
+    }
+
+    .agro__sidebar {
+        flex: 0 0 auto;
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 16px;
+    }
+
+    .agro__logo {
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nav__link {
+        padding: 6px 10px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        font-size: 13px;
+    }
+
+    .nav__link--active {
+        border-left: none;
+        border-bottom-color: #27ae60;
+    }
+
+    .agro__main {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .topbar__title {
+        font-size: 17px;
+    }
+
+    .sensor-card {
+        flex: 1 1 100%;
+    }
+}
+
+/* --- Адаптивность: очень узкие экраны (≤ 400px) --- */
+@media (max-width: 400px) {
+    .sensor-card__value {
+        font-size: 22px;
+    }
+
+    .topbar__status {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
